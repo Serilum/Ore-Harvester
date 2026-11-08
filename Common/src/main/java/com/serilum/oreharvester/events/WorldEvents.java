@@ -3,7 +3,6 @@ package com.serilum.oreharvester.events;
 import com.serilum.oreharvester.config.ConfigHandler;
 import com.serilum.oreharvester.data.Variables;
 import com.serilum.oreharvester.processing.OreBlockLists;
-import com.serilum.oreharvester.processing.PickaxeBlacklist;
 import com.serilum.oreharvester.processing.PickaxeWhitelist;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -15,7 +14,6 @@ import java.util.Date;
 
 public class WorldEvents {
 	public static void onWorldLoad(Level level) {
-		PickaxeBlacklist.attemptProcessingPickaxeBlacklist(level);
 		OreBlockLists.processOreBlockLists(level);
 		PickaxeWhitelist.processPickaxeWhitelist(level);
 	}

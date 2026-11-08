@@ -1,6 +1,7 @@
 package com.serilum.oreharvester;
 
 import com.serilum.oreharvester.config.ConfigHandler;
+import com.serilum.oreharvester.util.Util;
 
 public class ModCommon {
 
@@ -10,6 +11,6 @@ public class ModCommon {
 	}
 
 	private static void load() {
-		
+		Util.movePickaxeBlacklistFileIntoConfig();
 	}
 }
