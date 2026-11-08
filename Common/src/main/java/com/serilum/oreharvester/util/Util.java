@@ -1,7 +1,11 @@
 package com.serilum.oreharvester.util;
 
+import com.natamus.collective.config.DuskConfig;
+import com.natamus.collective.config.DuskConfigMigration;
 import com.natamus.collective.functions.BlockFunctions;
 import com.natamus.collective.functions.BlockPosFunctions;
+import com.natamus.collective.functions.ConfigFunctions;
+import com.natamus.collective.functions.ItemFunctions;
 import com.natamus.collective.services.Services;
 import com.serilum.oreharvester.config.ConfigHandler;
 import com.serilum.oreharvester.data.Variables;
@@ -74,13 +78,29 @@ public class Util {
 		return player.isCrouching();
 	}
 
-	public static boolean isAllowedPickaxe(Item item) {
-		return Variables.allowedPickaxes.contains(item) || Variables.whitelistedPickaxes.contains(item);
+	public static boolean isAllowedPickaxe(Level level, ItemStack itemStack) {
+		if (Variables.whitelistedPickaxes.contains(itemStack.getItem())) {
+			return true;
+		}
+		if (!Services.TOOLFUNCTIONS.isPickaxe(itemStack)) {
+			return false;
+		}
+		return !ConfigFunctions.isInIdList(ConfigHandler.pickaxeBlacklist, ItemFunctions.getItemId(level, itemStack.getItem()));
+	}
+
+	public static void movePickaxeBlacklistFileIntoConfig() {
+		String disabledPickaxes = DuskConfigMigration.takeDisabledIdsFromFile(Reference.MOD_ID, "harvestable_pickaxe_blacklist.txt");
+		if (disabledPickaxes == null) {
+			return;
+		}
+
+		ConfigHandler.pickaxeBlacklist = disabledPickaxes;
+		DuskConfig.write(Reference.MOD_ID);
 	}
 
 	public static boolean canHarvestVeinWith(Player player, BlockState blockState) {
 		ItemStack handStack = player.getItemInHand(InteractionHand.MAIN_HAND);
-		if (!isAllowedPickaxe(handStack.getItem())) {
+		if (!isAllowedPickaxe(player.level(), handStack)) {
 			return false;
 		}
 		if (!blockState.requiresCorrectToolForDrops()) {

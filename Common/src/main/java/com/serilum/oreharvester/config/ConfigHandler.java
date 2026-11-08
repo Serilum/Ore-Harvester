@@ -16,6 +16,7 @@ public class ConfigHandler extends DuskConfig {
 	@Entry(registry = "block", filter = "ores") public static String oreBlockWhitelist = "";
 	@Entry(registry = "block", filter = "ores") public static String oreBlockBlacklist = "";
 	@Entry(registry = "item", filter = "tools") public static String pickaxeWhitelist = "easy_emerald:*_paxel,piercingpaxels:*_paxel,randomisfits:*_hammer,randomisfits:*_multitool,tetra:modular_double";
+	@Entry(registry = "item", filter = "pickaxes") public static String pickaxeBlacklist = "";
 	@Entry(min = 1, max = 10000) public static int maxOresPerVein = 1000;
 	@Entry public static boolean triggerBlockBreakEventPerHarvestedOre = true;
 	@Entry public static boolean loseDurabilityPerHarvestedOre = true;
@@ -43,6 +44,9 @@ public class ConfigHandler extends DuskConfig {
 		));
 		configMetaData.put("pickaxeWhitelist", Arrays.asList(
 			"A comma separated list of item ids that can harvest ore veins too, for modded tools that are not detected as a pickaxe, like paxels and multitools. A listed tool still needs to be able to mine the ore. Use * as a wildcard. An id without a namespace matches items of every mod. Applies after rejoining the world."
+		));
+		configMetaData.put("pickaxeBlacklist", Arrays.asList(
+			"A comma separated list of pickaxe ids that can't harvest ore veins. Use * as a wildcard."
 		));
 		configMetaData.put("maxOresPerVein", Arrays.asList(
 			"The maximum amount of ore blocks that are harvested at once in a single vein, including the broken block."
