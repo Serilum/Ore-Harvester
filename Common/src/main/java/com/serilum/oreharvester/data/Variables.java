@@ -7,19 +7,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Variables {
-	public static boolean processedPickaxeBlacklist = false;
 	public static boolean isHarvestingVein = false;
-	public static List<Item> allowedPickaxes = new ArrayList<Item>();
 	public static Set<Item> whitelistedPickaxes = new HashSet<>();
 	public static Set<Block> whitelistedOreBlocks = new HashSet<>();
 	public static Set<Block> blacklistedOreBlocks = new HashSet<>();
