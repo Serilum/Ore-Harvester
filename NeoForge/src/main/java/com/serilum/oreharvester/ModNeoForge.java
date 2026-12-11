@@ -1,7 +1,7 @@
 package com.serilum.oreharvester;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.oreharvester.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.oreharvester.neoforge.events.NeoForgeOreMineEvents;
 import com.serilum.oreharvester.neoforge.events.NeoForgeWorldEvents;

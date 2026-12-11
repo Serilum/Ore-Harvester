@@ -1,6 +1,6 @@
 package com.serilum.oreharvester.forge.events;
 
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.oreharvester.events.OreMineEvents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;

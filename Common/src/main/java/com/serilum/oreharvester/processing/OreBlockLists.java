@@ -1,6 +1,6 @@
 package com.serilum.oreharvester.processing;
 
-import com.natamus.collective.functions.ConfigFunctions;
+import com.serilum.collective.functions.ConfigFunctions;
 import com.serilum.oreharvester.config.ConfigHandler;
 import com.serilum.oreharvester.data.Variables;
 import net.minecraft.core.Registry;

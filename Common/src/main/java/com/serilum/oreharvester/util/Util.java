@@ -1,12 +1,12 @@
 package com.serilum.oreharvester.util;
 
-import com.natamus.collective.config.DuskConfig;
-import com.natamus.collective.config.DuskConfigMigration;
-import com.natamus.collective.functions.BlockFunctions;
-import com.natamus.collective.functions.BlockPosFunctions;
-import com.natamus.collective.functions.ConfigFunctions;
-import com.natamus.collective.functions.ItemFunctions;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.config.DuskConfig;
+import com.serilum.collective.config.DuskConfigMigration;
+import com.serilum.collective.functions.BlockFunctions;
+import com.serilum.collective.functions.BlockPosFunctions;
+import com.serilum.collective.functions.ConfigFunctions;
+import com.serilum.collective.functions.ItemFunctions;
+import com.serilum.collective.services.Services;
 import com.serilum.oreharvester.config.ConfigHandler;
 import com.serilum.oreharvester.data.Variables;
 import net.minecraft.core.BlockPos;

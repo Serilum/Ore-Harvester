@@ -1,9 +1,9 @@
 package com.serilum.oreharvester.events;
 
 import com.mojang.datafixers.util.Pair;
-import com.natamus.collective.functions.BlockFunctions;
-import com.natamus.collective.functions.ItemFunctions;
-import com.natamus.collective.services.Services;
+import com.serilum.collective.functions.BlockFunctions;
+import com.serilum.collective.functions.ItemFunctions;
+import com.serilum.collective.services.Services;
 import com.serilum.oreharvester.config.ConfigHandler;
 import com.serilum.oreharvester.data.HarvestAttempt;
 import com.serilum.oreharvester.data.Variables;
