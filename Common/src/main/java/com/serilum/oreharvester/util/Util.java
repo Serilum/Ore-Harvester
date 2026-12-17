@@ -6,12 +6,15 @@ import com.serilum.collective.functions.BlockFunctions;
 import com.serilum.collective.functions.BlockPosFunctions;
 import com.serilum.collective.functions.ConfigFunctions;
 import com.serilum.collective.functions.ItemFunctions;
+import com.serilum.collective.implementations.networking.api.Dispatcher;
 import com.serilum.collective.services.Services;
 import com.serilum.oreharvester.config.ConfigHandler;
 import com.serilum.oreharvester.data.Variables;
+import com.serilum.oreharvester.networking.packets.ModInstalledPacket;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -76,6 +79,14 @@ public class Util {
 			return !player.isCrouching();
 		}
 		return player.isCrouching();
+	}
+
+	public static boolean clientHasMod(Player player) {
+		if (!(player instanceof ServerPlayer serverPlayer)) {
+			return true;
+		}
+
+		return Dispatcher.isRegisteredOnClient(ModInstalledPacket.class, serverPlayer);
 	}
 
 	public static boolean isAllowedPickaxe(Level level, ItemStack itemStack) {
