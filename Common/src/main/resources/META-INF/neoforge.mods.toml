@@ -6,7 +6,7 @@ logoFile="icon.png"
 
 [[mods]]
 modId="oreharvester"
-version="2.2"
+version="2.3"
 displayName="Ore Harvester"
 displayURL="https://serilum.com/mod/ore-harvester"
 authors="Serilum"
@@ -22,7 +22,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.oreharvester]]
     modId="collective"
     type="required"
-    versionRange="[8.84,)"
+    versionRange="[9.1,)"
     ordering="NONE"
     side="BOTH"
 
