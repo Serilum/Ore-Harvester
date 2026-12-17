@@ -166,6 +166,10 @@ public class OreMineEvents {
 			return digSpeed;
 		}
 
+		if (!Util.clientHasMod(player)) {
+			return digSpeed;
+		}
+
 		Block block = state.getBlock();
 		if (!Util.isOre(block)) {
 			return digSpeed;
